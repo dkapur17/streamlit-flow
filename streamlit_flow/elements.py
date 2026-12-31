@@ -45,9 +45,11 @@ class StreamlitFlowNode:
                     deletable:bool=False,
                     z_index:float=0,
                     focusable:bool=True,
-                    style:Dict[str, any]={},
+                    style:Dict[str, any]=None,
                     **kwargs) -> None:
 
+        if style is None:
+            style = {}
         if 'width' not in style:
             style['width'] = 'auto'
         if 'height' not in style:
@@ -166,8 +168,8 @@ class StreamlitFlowEdge:
                     source:str,
                     target:str,
                     edge_type:Literal['default', 'straight', 'step', "smoothstep", "simplebezier"]="default",
-                    marker_start:dict={},
-                    marker_end:dict={},
+                    marker_start:dict=None,
+                    marker_end:dict=None,
                     hidden:bool=False,
                     animated:bool=False,
                     selected:bool=False,
@@ -175,18 +177,18 @@ class StreamlitFlowEdge:
                     focusable:bool=False,
                     z_index:float=0,
                     label:str="",
-                    label_style:Dict[str, any]={},
+                    label_style:Dict[str, any]=None,
                     label_show_bg:bool=False,
-                    label_bg_style:Dict[str, any]={},
-                    style:Dict[str, any]={},
+                    label_bg_style:Dict[str, any]=None,
+                    style:Dict[str, any]=None,
                     **kwargs) -> None:
 
         self.id = id
         self.source = source
         self.target = target
         self.type = edge_type
-        self.marker_start = marker_start
-        self.marker_end = marker_end
+        self.marker_start = {} if marker_start is None else marker_start
+        self.marker_end = {} if marker_end is None else marker_end
         self.hidden = hidden
         self.animated = animated
         self.selected = selected
@@ -194,10 +196,10 @@ class StreamlitFlowEdge:
         self.focusable = focusable
         self.z_index = z_index
         self.label = label
-        self.label_style = label_style
+        self.label_style = {} if label_style is None else label_style
         self.label_show_bg = label_show_bg
-        self.label_bg_style = label_bg_style
-        self.style = style
+        self.label_bg_style = {} if label_bg_style is None else label_bg_style
+        self.style = {} if style is None else style
         self.kwargs = kwargs
 
         self.__validate__()
